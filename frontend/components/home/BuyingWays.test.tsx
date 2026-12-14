@@ -86,6 +86,28 @@ describe("BuyingWays — Halyk QR commission area (same on homepage and /buy)", 
     expect(link.getAttribute("href")).toBe("tel:+77027897120");
   });
 
+  it("description links the admin phone via tel:, no raw placeholder", () => {
+    renderWays();
+    const link = screen.getByRole("link", { name: "+77027897120" });
+    expect(link.getAttribute("href")).toBe("tel:+77027897120");
+    expect(link.className).toContain("text-brand");
+    expect(link.closest("p")?.textContent).toBe(
+      "Выберите автомобиль по текущей цене, оплатите комиссию 0,1% от стоимости через QR и свяжитесь с нами по номеру +77027897120. После подтверждения оплаты комиссии мы предоставим контакт продавца.",
+    );
+    expect(document.body.textContent).not.toContain("{phone}");
+  });
+
+  it("Kazakh description also links the admin phone", async () => {
+    localStorage.setItem("avtobirzhasi_lang", "kz");
+    renderWays();
+    await waitFor(() =>
+      expect(
+        screen.getByRole("link", { name: "+77027897120" }).closest("p")?.textContent,
+      ).toContain("+77027897120 нөмірі бойынша бізбен байланысыңыз"),
+    );
+    expect(document.body.textContent).not.toContain("{phone}");
+  });
+
   it("uses a real Kazakh caption, not the raw key", async () => {
     localStorage.setItem("avtobirzhasi_lang", "kz");
     renderWays();
