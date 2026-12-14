@@ -28,7 +28,7 @@ describe("BuyingWays — left 'buy now at current price' card", () => {
     expect(screen.getByText("Покупка автомобиля по текущей цене")).toBeTruthy();
     expect(screen.getByText("Комиссия — 0,1% от стоимости автомобиля")).toBeTruthy();
     expect(
-      screen.getByText("После подтверждения оплаты комиссии открывается контакт продавца"),
+      screen.getByText("После подтверждения оплаты комиссии мы предоставим вам контакт продавца"),
     ).toBeTruthy();
     expect(screen.getByText("Сделку можно начать сразу")).toBeTruthy();
   });
