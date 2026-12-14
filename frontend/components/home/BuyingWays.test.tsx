@@ -92,7 +92,7 @@ describe("BuyingWays — Halyk QR commission area (same on homepage and /buy)", 
     expect(link.getAttribute("href")).toBe("tel:+77027897120");
     expect(link.className).toContain("text-brand");
     expect(link.closest("p")?.textContent).toBe(
-      "Выберите автомобиль по текущей цене, оплатите комиссию 0,1% от стоимости через QR и свяжитесь с нами по номеру +77027897120. После подтверждения оплаты комиссии мы предоставим контакт продавца.",
+      "Выберите автомобиль по текущей цене, оплатите комиссию 0,1% от стоимости через QR и свяжитесь с нами по номеру +77027897120. После подтверждения оплаты комиссии мы предоставим вам контакт продавца.",
     );
     expect(document.body.textContent).not.toContain("{phone}");
   });
