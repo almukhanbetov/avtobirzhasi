@@ -94,6 +94,7 @@ export const translations = {
     "row.cancelRequestConfirm": "Отменить эту заявку? Действие нельзя отменить.",
     "row.exchangePriceLocked": "Цена управляется автообменом и меняется автоматически",
 
+    "home.hero.freeListing": "Размещение объявлений бесплатно!!!",
     "home.hero.eyebrow": "Автомобильная биржа Казахстана",
     "home.hero.title": "Найдите автомобиль по вашей цене",
     "home.hero.description":
@@ -714,6 +715,7 @@ export const translations = {
     "row.cancelRequestConfirm": "Бұл өтінімді болдырмау керек пе? Әрекетті болдырмау мүмкін емес.",
     "row.exchangePriceLocked": "Баға автообмен арқылы басқарылады және автоматты түрде өзгереді",
 
+    "home.hero.freeListing": "Хабарландыру жариялау тегін!!!",
     "home.hero.eyebrow": "Қазақстанның автомобиль биржасы",
     "home.hero.title": "Өз бағаңызға сай автокөлік табыңыз",
     "home.hero.description":
