@@ -143,7 +143,12 @@ jobs:
     name: Docker Build Verification
     runs-on: ubuntu-latest
     needs: [backend-quality, frontend-quality]
-    timeout-minutes: 15
+    # Normal runs take 4-6 min. 15 min was hit on 2026-12-14 (run
+    # 49303984482): the backend step alone took 12m16s, stuck exporting
+    # the GHA build cache, and the whole job was cancelled at 15m15s.
+    # Cache export is now bounded (see cache-to below), so 25 min is
+    # headroom for a fully cold build of both images, not a hang budget.
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -157,8 +162,14 @@ jobs:
           context: ./backend
           push: false
           tags: avtobirzhasi-backend:ci-verify
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Separate cache scope per image: with the default shared scope
+          # the frontend export overwrote the backend's cache index (and
+          # vice versa), so unchanged images were rebuilt from scratch on
+          # every run. The export is capped at 5 min and a failed or slow
+          # export never fails the build (ignore-error) — the cache is an
+          # optimisation, not part of the verification.
+          cache-from: type=gha,scope=backend
+          cache-to: type=gha,scope=backend,mode=max,timeout=5m,ignore-error=true
 
       - name: Build frontend image (verification only — not pushed)
         uses: docker/build-push-action@v6
@@ -168,8 +179,8 @@ jobs:
           tags: avtobirzhasi-frontend:ci-verify
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.avtobirzhasi.kz/api
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=frontend
+          cache-to: type=gha,scope=frontend,mode=max,timeout=5m,ignore-error=true
 
   # ---------------------------------------------------------------------
   # Everything below only ever runs for a push to main, never for a PR —
@@ -182,7 +193,9 @@ jobs:
     needs: [backend-quality, frontend-quality, docker-build]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Usually ~1-2 min now (layers come from the cache the verification
+    # job just wrote for this same commit); 20 min covers a cold cache.
+    timeout-minutes: 20
     concurrency:
       group: avtobirzhasi-production-deploy
       cancel-in-progress: false
@@ -203,8 +216,11 @@ jobs:
           context: ./backend
           push: true
           tags: ${{ env.BACKEND_IMAGE }}:latest
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          # Read-only: Docker Build Verification built this exact commit
+          # moments ago and already exported its layers, so this step
+          # reuses them instead of rebuilding, and doesn't export the
+          # same cache a second time.
+          cache-from: type=gha,scope=backend
       - name: Build and push frontend image
         uses: docker/build-push-action@v6
         with:
@@ -213,8 +229,7 @@ jobs:
           tags: ${{ env.FRONTEND_IMAGE }}:latest
           build-args: |
             NEXT_PUBLIC_API_URL=https://api.avtobirzhasi.kz/api
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-from: type=gha,scope=frontend
 
   deploy:
     name: Deploy to Production
