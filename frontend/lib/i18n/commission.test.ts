@@ -37,7 +37,7 @@ describe("commission terminology (RU/KZ)", () => {
     expect(translations.ru["home.buyingWays.way1.point2"]).toBe(
       "Комиссия — 0,1% от стоимости автомобиля",
     );
-    expect(translations.ru["buy.qr.text"]).toBe("Оплатите комиссию 0,1% от текущей цены по QR");
+    expect(translations.ru["buy.qr.text"]).toBe("Оплатите комиссию 0,1% от текущей цены по QR и звоните по номеру:");
     expect(translations.ru["home.buyingWays.way2.point3"]).toBe(
       "Контакты открываются после оплаты комиссии",
     );

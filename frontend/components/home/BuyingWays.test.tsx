@@ -81,7 +81,7 @@ describe("BuyingWays — Halyk QR commission area (same on homepage and /buy)", 
 
   it("shows the QR caption and a clickable tel: phone", () => {
     renderWays();
-    expect(screen.getByText("Оплатите комиссию 0,1% от текущей цены по QR")).toBeTruthy();
+    expect(screen.getByText("Оплатите комиссию 0,1% от текущей цены по QR и звоните по номеру:")).toBeTruthy();
     const link = screen.getByRole("link", { name: /702 789 7120/ });
     expect(link.getAttribute("href")).toBe("tel:+77027897120");
   });
@@ -112,7 +112,7 @@ describe("BuyingWays — Halyk QR commission area (same on homepage and /buy)", 
     localStorage.setItem("avtobirzhasi_lang", "kz");
     renderWays();
     await waitFor(() =>
-      expect(screen.getByText("QR арқылы ағымдағы бағаның 0,1% комиссиясын төлеңіз")).toBeTruthy(),
+      expect(screen.getByText("QR арқылы ағымдағы бағаның 0,1% комиссиясын төлеп, мына нөмір бойынша қоңырау шалыңыз:")).toBeTruthy(),
     );
     expect(screen.queryByText("buy.qr.text")).toBeNull();
   });
