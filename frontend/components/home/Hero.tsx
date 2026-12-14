@@ -11,6 +11,14 @@ export function Hero() {
   return (
     <section className="bg-surface pb-24 pt-16 sm:pt-20">
       <Container>
+        {/* Free-listing notice: amber pill with dark text reads the same in
+            light and dark themes (no theme-specific colours needed); the
+            amber box-shadow gives the soft glow. */}
+        <div className="mb-10 flex justify-center sm:mb-12">
+          <p className="rounded-full bg-amber-400 px-5 py-2.5 text-center text-base font-extrabold tracking-tight text-amber-950 shadow-[0_0_24px_rgba(245,158,11,0.55)] sm:px-7 sm:py-3 sm:text-xl">
+            {t("home.hero.freeListing")}
+          </p>
+        </div>
         <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-10">
           <div className="flex flex-col items-start gap-7">
             <span className="text-sm font-semibold uppercase tracking-wide text-brand">
