@@ -10,6 +10,28 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 // The left ("Купить сейчас по текущей цене") card always carries the
 // Halyk QR payment area — identical on the homepage and on /buy, which
 // both render this one component. The right card never does.
+// The left card's description carries a `{phone}` placeholder that
+// becomes a clickable tel: link to the admin number (same brand-blue
+// as the other links on the card). Strings without it render as-is.
+function renderDescription(text: string) {
+  const parts = text.split("{phone}");
+  if (parts.length === 1) return text;
+  return parts.flatMap((part, i) =>
+    i === 0
+      ? [part]
+      : [
+          <a
+            key={i}
+            href={`tel:${ADMIN_CONTACT.telPhone}`}
+            className="whitespace-nowrap font-semibold text-brand hover:text-brand-dark"
+          >
+            {ADMIN_CONTACT.telPhone}
+          </a>,
+          part,
+        ],
+  );
+}
+
 export function BuyingWays() {
   const { t } = useLanguage();
 
@@ -66,7 +88,7 @@ export function BuyingWays() {
                   {way.title}
                 </h3>
                 <p className="text-[15px] leading-relaxed text-muted-foreground">
-                  {way.description}
+                  {renderDescription(way.description)}
                 </p>
               </div>
               <ul className="flex flex-col gap-2.5">
